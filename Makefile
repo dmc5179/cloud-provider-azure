@@ -40,7 +40,7 @@ ALL_OS_ARCH.windows = $(foreach arch, $(ALL_ARCH.windows), $(foreach osversion, 
 
 # The current context of image building
 # The architecture of the image
-ARCH ?= amd64
+ARCH=amd64
 # OS Version for the Windows images: 1809, 2004, 20H2, ltsc2022
 WINDOWS_OSVERSION ?= 1809
 # The output type for `docker buildx build` could either be docker (local), or registry.
@@ -148,7 +148,7 @@ build-ccm-image: buildx-setup ## Build controller-manager image.
 		--build-arg ENABLE_GIT_COMMAND="$(ENABLE_GIT_COMMAND)" \
 		--build-arg ARCH="$(ARCH)" \
 		--build-arg VERSION="$(VERSION)" \
-		--file Dockerfile \
+		--file openshift-hack/images/cloud-controller-manager-openshift.Dockerfile \
 		--tag $(CONTROLLER_MANAGER_IMAGE) . \
 		--provenance=false \
 		--sbom=false
@@ -162,7 +162,7 @@ build-node-image-linux: buildx-setup ## Build node-manager image.
 		--build-arg ENABLE_GIT_COMMAND="$(ENABLE_GIT_COMMAND)" \
 		--build-arg ARCH="$(ARCH)" \
 		--build-arg VERSION="$(VERSION)" \
-		--file cloud-node-manager.Dockerfile \
+		--file openshift-hack/images/cloud-node-manager-openshift.Dockerfile \
 		--tag $(NODE_MANAGER_LINUX_FULL_IMAGE_PREFIX)-$(ARCH) . \
 		--provenance=false \
 		--sbom=false
